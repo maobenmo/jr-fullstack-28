@@ -24,3 +24,99 @@
   ],
 }
 ```
+
+GET /v1/movies
+  Request
+    query param
+      query (q, search, *keyword*), 
+      sort (sort=rating|-rating, sort=rating&order=asc|desc), 
+      page (*page*,pageSize,*limit*, cursor)
+  Response
+    status code
+      400
+      200
+      500
+    body
+      movie[]                 { data: [], status: xxx, error: "xxx" }
+  
+
+POST /v1/movies
+  Request
+    body
+      {
+        title,
+        description,
+        types,
+      }
+
+  Response
+    status code
+      400
+      201 - Created
+    body
+      movie
+
+GET /v1/movies/:id
+  route param -> id
+  Request
+  Response
+    status code
+      200
+      404
+    body
+      movie
+
+
+PUT /v1/movies/:id
+  route param -> id
+  Request
+    body
+      {
+        title,
+        description
+        types
+      }
+  Response
+    status code
+      200
+      400
+      404
+    body
+      movie (updated)
+
+DELETE /v1/movies/:id
+  route param -> id
+  Request
+  Response
+    status code
+      200 / 204 -> no content
+      404
+    body
+      movie / no content
+
+
+
+POST /v1/movies/:id/reviews
+  Request
+    route param -> id
+    body
+      {
+        content,
+        rating
+      }
+  Response
+    status code
+      201
+      404
+      400
+    body
+      movie.review
+GET /v1/movies/:id/reviews
+  Request
+    route param -> id
+  Response
+    status code
+      200
+      404
+    body
+      movie.reviews
